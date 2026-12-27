@@ -60,7 +60,7 @@ def exp_dataset(X, y, images, train_idx, test_idx):
             ax.set_yticks([])
             if row == 0:
                 ax.set_title(str(digit), fontsize=11)
-    fig.suptitle("图 1　digits 数据集样本：每列同一个数字，上排为原始 8×8 灰度", fontsize=10)
+    fig.suptitle("digits 数据集样本：每列同一个数字，上排为原始 8×8 灰度", fontsize=10)
     savefig(fig, "fig01_samples.png")
 
     fig, ax = plt.subplots(figsize=(7.2, 3.2))
@@ -71,7 +71,7 @@ def exp_dataset(X, y, images, train_idx, test_idx):
     ax.set_xlabel("数字类别")
     ax.set_ylabel("样本数")
     ax.set_ylim(0, max(counts.values()) * 1.15)
-    ax.set_title("图 2　类别分布（1797 例，最多 182 例、最少 174 例）", fontsize=10)
+    ax.set_title("类别分布（1797 例，最多 182 例、最少 174 例）", fontsize=10)
     savefig(fig, "fig02_class_dist.png")
 
     return {
@@ -117,7 +117,7 @@ def exp_k_sweep(KNN, X_tr, y_tr, X_te, y_te, folds, k_list):
                 xytext=(8, -18), textcoords="offset points", fontsize=8)
     ax.set_xlabel("邻居个数 k")
     ax.set_ylabel("准确率")
-    ax.set_title("图 3　k 值扫描：k 太小方差大，k 太大边界被抹平", fontsize=10)
+    ax.set_title("k 值扫描：k 太小方差大，k 太大边界被抹平", fontsize=10)
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     savefig(fig, "fig03_k_curve.png")
@@ -146,7 +146,7 @@ def exp_metric_weights(KNN, X_tr, y_tr, X_te, y_te, folds, k):
         ax.text(i, v + 0.0015, f"{v:.4f}", ha="center", fontsize=8)
     ax.set_ylim(min(vals) - 0.02, max(vals) + 0.012)
     ax.set_ylabel("测试集准确率")
-    ax.set_title(f"图 4　距离度量与投票权重（k={k}）", fontsize=10)
+    ax.set_title(f"距离度量与投票权重（k={k}）", fontsize=10)
     savefig(fig, "fig04_metric_weights.png")
     return rows
 
@@ -193,7 +193,7 @@ def exp_pca(KNN, X_tr, y_tr, X_te, y_te, folds, k, dims):
             ls="--", label="5 折交叉验证", color="#55a868")
     ax.set_xlabel("保留主成分个数")
     ax.set_ylabel("准确率")
-    ax.set_title(f"图 5　PCA 降维后的 KNN（k={k}）：32 维已接近全维", fontsize=10)
+    ax.set_title(f"PCA 降维后的 KNN（k={k}）：32 维已接近全维", fontsize=10)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     savefig(fig, "fig05_pca_dims.png")
@@ -204,7 +204,7 @@ def exp_pca(KNN, X_tr, y_tr, X_te, y_te, folds, k, dims):
     sc = ax.scatter(Z[:, 0], Z[:, 1], c=y_te, cmap="tab10", s=9, alpha=0.85)
     ax.set_xlabel("第一主成分")
     ax.set_ylabel("第二主成分")
-    ax.set_title("图 6　测试集前两个主成分：数字类别在低维并不线性可分", fontsize=10)
+    ax.set_title("测试集前两个主成分：数字类别在低维并不线性可分", fontsize=10)
     fig.colorbar(sc, ax=ax, ticks=range(10), shrink=0.85)
     savefig(fig, "fig06_pca2d.png")
     return {"rows": rows, "cum_var": [round(float(v), 4) for v in cum[:64:8]]}
@@ -233,7 +233,7 @@ def exp_noise(KNN, X_tr, y_tr, X_te, y_te, folds, k, noise_dims, seed=0):
     ax.set_xscale("log")
     ax.set_xlabel("总维度（64 个像素 + 追加的纯噪声维度）")
     ax.set_ylabel("测试集准确率")
-    ax.set_title(f"图 7　维度灾难：加入与标签无关的维度会稀释距离（k={k}）", fontsize=10)
+    ax.set_title(f"维度灾难：加入与标签无关的维度会稀释距离（k={k}）", fontsize=10)
     ax.grid(alpha=0.3)
     savefig(fig, "fig07_noise_dims.png")
     return rows
@@ -275,7 +275,7 @@ def exp_confusion(KNN, X_tr, y_tr, X_te, y_te, k, weights="distance"):
         for j in range(10):
             ax.text(j, i, cm[i, j], ha="center", va="center", fontsize=7,
                     color="white" if cm[i, j] > cm.max() * 0.55 else "#333333")
-    ax.set_title(f"图 8　测试集混淆矩阵（k={k}，{'距离加权' if weights=='distance' else '等权'}）", fontsize=10)
+    ax.set_title(f"测试集混淆矩阵（k={k}，{'距离加权' if weights=='distance' else '等权'}）", fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.85)
     savefig(fig, "fig08_confusion.png")
 
@@ -306,7 +306,7 @@ def exp_error_gallery(KNN, X_tr, y_tr, X_te, y_te, images_te, k, n_show=12):
         ax.set_yticks([])
         votes = ",".join(str(int(v)) for v in lab_k[j][:5])
         ax.set_title(f"真 {y_te[i]} → 判 {pred[i]}\n近邻[{votes}]", fontsize=7.5)
-    fig.suptitle(f"图 9　前 12 个错分样本（k={k}，标题给出前 5 个邻居的真实标签）", fontsize=10)
+    fig.suptitle(f"全部错分样本（k={k}，标题给出前 5 个邻居的真实标签）", fontsize=10)
     savefig(fig, "fig09_errors.png")
     return {"n_wrong": int(len(wrong)), "shown": int(len(picks))}
 
@@ -337,7 +337,7 @@ def exp_one_query(KNN, X_tr, y_tr, X_te, y_te, images_tr, images_te, k, weights=
         ax.set_title(f"标签 {y_tr[gi]}\nd={d:.2f}", fontsize=7.5)
         ax.set_xticks([])
         ax.set_yticks([])
-    fig.suptitle(f"图 10　单张查询图的 {k} 个最近邻（预测 {pred[q]}，置信度 {conf[q]:.3f}）", fontsize=9.5)
+    fig.suptitle(f"单张查询图的 {k} 个最近邻（预测 {pred[q]}，置信度 {conf[q]:.3f}）", fontsize=9.5)
     savefig(fig, "fig10_query_neighbors.png")
     return {
         "query_index": q, "true": int(y_te[q]), "pred": int(pred[q]),
@@ -371,7 +371,7 @@ def exp_runtime(KNN, X_tr, y_tr, X_te, y_te, sizes, n_query=200):
     ax.plot(xs, [r["sklearn_kd_ms"] for r in rows], marker="^", ms=3, label="sklearn kd_tree")
     ax.set_xlabel("训练集规模")
     ax.set_ylabel("单张查询耗时 / ms")
-    ax.set_title("图 13　查询耗时随训练集规模增长（64 维，k=3）", fontsize=10)
+    ax.set_title("查询耗时随训练集规模增长（64 维，k=3）", fontsize=10)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     savefig(fig, "fig13_runtime.png")
@@ -407,7 +407,7 @@ def exp_learning_curve(X_tr, y_tr, X_te, y_te, per_class_list, k=3, seeds=(0, 1,
     ax.set_xticklabels([str(x) for x in xs])
     ax.set_xlabel("每个类别用于训练的样本数")
     ax.set_ylabel("测试集准确率")
-    ax.set_title("图 11　学习曲线：每类 20 张之后收益迅速变小（3 次抽样均值±标准差）", fontsize=10)
+    ax.set_title("学习曲线：每类 20 张之后收益迅速变小（3 次抽样均值±标准差）", fontsize=10)
     ax.grid(alpha=0.3)
     savefig(fig, "fig11_learning.png")
     return rows
@@ -450,7 +450,7 @@ def exp_robustness(X_te, y_te, X_tr, y_tr, k=3):
         ax.text(i, v + 0.008, f"{v:.3f}", ha="center", fontsize=7.5)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("测试集准确率")
-    ax.set_title(f"图 12　拍摄条件退化实验（k={k}，模型只在原图上训练）", fontsize=10)
+    ax.set_title(f"拍摄条件退化实验（k={k}，模型只在原图上训练）", fontsize=10)
     savefig(fig, "fig12_robustness.png")
     return rows
 

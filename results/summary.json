@@ -216,7 +216,7 @@
       "cv_mean": 0.9778055032749593,
       "cv_std": 0.008682157951693057,
       "test": 0.987012987012987,
-      "ms_per_query": 0.959
+      "ms_per_query": 1.15
     },
     {
       "metric": "l1",
@@ -224,7 +224,7 @@
       "cv_mean": 0.9785898170004496,
       "cv_std": 0.007151262378243322,
       "test": 0.9888682745825603,
-      "ms_per_query": 1.057
+      "ms_per_query": 1.068
     },
     {
       "metric": "l2",
@@ -232,7 +232,7 @@
       "cv_mean": 0.9833240081769201,
       "cv_std": 0.005212836232083316,
       "test": 0.9888682745825603,
-      "ms_per_query": 0.047
+      "ms_per_query": 0.041
     },
     {
       "metric": "l2",
@@ -240,7 +240,7 @@
       "cv_mean": 0.9841083219024103,
       "cv_std": 0.004345548412911619,
       "test": 0.9907235621521335,
-      "ms_per_query": 0.046
+      "ms_per_query": 0.044
     }
   ],
   "scaling": [
@@ -757,30 +757,30 @@
   "runtime": [
     {
       "n_train": 200,
-      "ours_ms": 0.006,
-      "sklearn_brute_ms": 0.049,
-      "sklearn_kd_ms": 0.007,
+      "ours_ms": 0.007,
+      "sklearn_brute_ms": 0.061,
+      "sklearn_kd_ms": 0.014,
       "accuracy": 0.885
     },
     {
       "n_train": 400,
-      "ours_ms": 0.011,
-      "sklearn_brute_ms": 0.047,
-      "sklearn_kd_ms": 0.021,
-      "accuracy": 0.99
-    },
-    {
-      "n_train": 800,
-      "ours_ms": 0.025,
-      "sklearn_brute_ms": 0.059,
+      "ours_ms": 0.033,
+      "sklearn_brute_ms": 0.079,
       "sklearn_kd_ms": 0.037,
       "accuracy": 0.99
     },
     {
-      "n_train": 1257,
+      "n_train": 800,
       "ours_ms": 0.047,
-      "sklearn_brute_ms": 0.059,
-      "sklearn_kd_ms": 0.056,
+      "sklearn_brute_ms": 0.086,
+      "sklearn_kd_ms": 0.051,
+      "accuracy": 0.99
+    },
+    {
+      "n_train": 1257,
+      "ours_ms": 0.051,
+      "sklearn_brute_ms": 0.092,
+      "sklearn_kd_ms": 0.09,
       "accuracy": 0.99
     }
   ],
@@ -788,26 +788,26 @@
     {
       "model": "逻辑回归",
       "test": 0.9703153988868275,
-      "train_s": 0.107,
-      "ms_per_query": 0.0011
+      "train_s": 0.176,
+      "ms_per_query": 0.001
     },
     {
       "model": "决策树（默认参数）",
       "test": 0.8571428571428571,
-      "train_s": 0.011,
-      "ms_per_query": 0.0007
+      "train_s": 0.021,
+      "ms_per_query": 0.0019
     },
     {
       "model": "线性核 SVM",
       "test": 0.9814471243042672,
-      "train_s": 0.01,
-      "ms_per_query": 0.0057
+      "train_s": 0.019,
+      "ms_per_query": 0.0104
     },
     {
       "model": "RBF 核 SVM",
       "test": 0.9888682745825603,
-      "train_s": 0.018,
-      "ms_per_query": 0.039
+      "train_s": 0.032,
+      "ms_per_query": 0.0621
     }
   ],
   "sklearn_check": {
